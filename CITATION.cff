@@ -5,8 +5,8 @@ authors:
   - family-names: Daly
     given-names: Brendan
 type: software
-# Working correction; set date-released when publishing the corrected release.
-version: "1.1.0-dev"
+version: "1.1.0"
+date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/brdaly/ai-wages"
 abstract: >-
