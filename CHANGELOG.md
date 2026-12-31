@@ -2,6 +2,24 @@
 
 ## Unreleased — 1.1.0-dev
 
+**Reproducibility of the pinned environment.** Six analysis dependencies moved
+(`fonttools`, `matplotlib`, `numpy`, `packaging`, `pandas`, `scipy`), including
+`scipy` 1.16.3 to 1.18.1 and `numpy` 2.3.5 to 2.5.5. Regenerating `results.json`
+against the new pins reproduces every published value except one:
+`spearman_p_value` moved from `2.5462509960350714e-14` to `2.546250996035075e-14`,
+a relative change of 1.4e-15, which is the last bits of a double. The committed
+baseline was left unchanged, because it still reproduces; `requirements.txt` asks
+for the baseline to be regenerated on a dependency change, and an unchanged
+baseline is the result of having done so, not of having skipped it.
+
+The published figure now has a content guard. `test_figure_is_regenerated`
+asserted only that the file existed and was non-empty, so a blank canvas or a
+panel that had lost its series would have passed. The two checks added alongside
+it are structural rather than pixel-exact: FreeType rasterises glyphs differently
+between versions, so a correct regeneration can differ from the committed PNG
+across tens of thousands of pixels with identical content, and a pixel
+comparison would fail on an unrelated system library.
+
 The corrected analysis is available at [commit `6c41551`](https://github.com/brdaly/ai-wages/tree/6c41551d627e44ca6fb300a6e1167bbc978d679d).
 
 **1. Truncated wage input.** `V1`'s `data/wage_data.csv` held 702 complete records
