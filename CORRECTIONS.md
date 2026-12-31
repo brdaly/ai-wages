@@ -7,8 +7,9 @@ The previous inputs and results remain in Git history.
 ## What source verification found
 
 1. The previous `wage_data.csv` contained 702 complete records and a partial 703rd
-   (`15-1142.00,Network`). It was an exact prefix of the complete upstream file, which
-   has 1,090 complete records. The partial row was treated as missing by pandas and dropped.
+   (`15-1142.00,Network`). Apart from its final newline, the file matched the beginning
+   of the upstream CSV, which has 1,090 complete records. The analysis dropped the
+   partial row because its wage was missing.
 2. Two exposure rows differed from the immutable upstream source with no recorded
    transformation: SOC 29-1131 was 0 instead of 0.0926; SOC 29-2033 was 0 instead of 0.0513.
 3. The exposure file belongs to the March 2026 hybrid observed-exposure methodology,

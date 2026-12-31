@@ -1,12 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this analysis or its figures, please cite it as below."
+message: "Please cite the corrected analysis at commit 6c41551d627e44ca6fb300a6e1167bbc978d679d. The V1 release used incomplete wage data."
 title: "Observed AI Exposure Across the Wage Distribution"
 authors:
   - family-names: Daly
     given-names: Brendan
 type: software
-version: "1.1.0"
-date-released: "2026-12-07"
+# Set the release version and date when the correction is published.
+version: "1.1.0-dev"
+commit: "6c41551d627e44ca6fb300a6e1167bbc978d679d"
 license: MIT
 repository-code: "https://github.com/brdaly/ai-wages"
 abstract: >-

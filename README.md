@@ -82,15 +82,14 @@ The input data are released by Anthropic under CC-BY; code here is MIT licensed.
 
 ## Cite
 
-See [CITATION.cff](CITATION.cff) and cite version **1.1.0** or later.
+The correction is unreleased. For now, cite the [corrected analysis at commit
+`6c41551`](https://github.com/brdaly/ai-wages/tree/6c41551d627e44ca6fb300a6e1167bbc978d679d)
+using [CITATION.cff](CITATION.cff).
 
-> **Please do not cite `V1`.** The `V1` release of 11 August 2026 was built on a
-> `wage_data.csv` holding 703 of the upstream file's 1,090 records, so its joined sample
-> was 454 occupations rather than 672 (Pearson *r* 0.197 rather than 0.169; Spearman
-> *ρ* 0.333 rather than 0.288). It also described its exposure input as a measure of
-> observed Claude usage rather than the March 2026 hybrid measure it is, and framed the
-> result as a falsified forecast rather than a descriptive contrast between vintages.
-> [CORRECTIONS.md](CORRECTIONS.md) records every change and
-> [CHANGELOG.md](CHANGELOG.md) summarises it.
+> **Please do not cite `V1`.** Its wage file ended partway through record 703.
+> The corrected file contains all 1,090 records, increasing the matched sample
+> from 454 to 672 occupations. [CHANGELOG.md](CHANGELOG.md) summarises the
+> changes to the analysis and interpretation. [CORRECTIONS.md](CORRECTIONS.md)
+> provides the full comparison.
 
 *Brendan Daly · original note June 2026; correction prepared November 11, 2026.*

@@ -1,32 +1,27 @@
 # Changelog
 
-## 1.1.0 — 2026-12-07
+## Unreleased — 1.1.0-dev
 
-Supersedes `V1`, which should no longer be cited.
+The corrected analysis is available at [commit `6c41551`](https://github.com/brdaly/ai-wages/tree/6c41551d627e44ca6fb300a6e1167bbc978d679d).
 
-Three things were wrong in `V1` and are corrected here.
+**1. Truncated wage input.** `V1`'s `data/wage_data.csv` held 702 complete records
+and part of the 703rd. Restoring the full 1,090 records increased the matched sample
+from 454 to 672 occupations. Pearson *r* fell from 0.197 to 0.169 and Spearman *ρ*
+from 0.333 to 0.288. The wage–exposure association remains modest and positive.
 
-**1. Truncated wage input.** `V1`'s `data/wage_data.csv` held 703 records — an exact
-prefix of the 1,090-record upstream file. The joined sample was therefore 454
-occupations rather than 672. Pearson *r* moves 0.197 → 0.169 and Spearman *ρ* moves
-0.333 → 0.288. The positive wage–exposure association remains, and remains modest.
+**2. Exposure measure.** `V1` described exposure as observed Claude usage.
+Anthropic's March 2026 measure combines theoretical task feasibility and work-related
+observed usage. It gives automation more weight than augmentation and weights tasks
+by the time spent on them. Two zero values were corrected to match the source,
+0.0926 for SOC 29-1131 and 0.0513 for SOC 29-2033.
 
-**2. Mischaracterised exposure measure.** `V1` described its input as measuring "where
-AI is actually used, from real Claude conversations mapped to occupational tasks." It is
-Anthropic's March 2026 *hybrid* observed-exposure measure, which combines theoretical
-task feasibility with work-related observed usage, weights automation more heavily than
-augmentation, and aggregates using task-time weights.
+**3. Interpretation.** `V1` suggested that the results overturned earlier forecasts.
+The two measures differ in construction and date. The corrected analysis describes
+the contrast and leaves forecast accuracy open.
 
-**3. Overstated interpretation.** `V1` framed the result as "close to the mirror image of
-where it was predicted to hit." The corrected note makes the narrower, supportable
-claim: a descriptive contrast between measures of different vintages and construction,
-not evidence that an earlier forecast has been falsified.
-
-Also corrected: two exposure rows that differed from the immutable upstream source with
-no recorded transformation (SOC 29-1131 was 0, upstream 0.0926; SOC 29-2033 was 0,
-upstream 0.0513), and the wage file's provenance — it is byte-identical to a January 2020
-O\*NET scrape whose checked values match May 2018 BLS medians, so a uniform year remains
-unverified and the earlier May 2024 attribution was unsupported.
+**4. Wage dates.** The wage file matches a January 2020 O\*NET scrape byte for byte.
+The values checked match May 2018 BLS medians. The source does not establish a
+single year for all rows, so the May 2024 attribution has been removed.
 
 All three inputs now match upstream bytes at `Anthropic/EconomicIndex` revision
 `4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6`, verified 2026-11-11.
@@ -35,5 +30,5 @@ publication dates. Full before-and-after tables are in `CORRECTIONS.md`.
 
 ## V1 — 2026-08-11
 
-First public version. **Superseded by 1.1.0; please do not cite.** See above for what
-was wrong and `CORRECTIONS.md` for the complete record.
+First public release. **Please do not cite this version.** See
+[CORRECTIONS.md](CORRECTIONS.md) for the complete record.
