@@ -168,6 +168,66 @@ class ReproducibilityTest(unittest.TestCase):
         self.assertTrue(figure.is_file())
         self.assertGreater(figure.stat().st_size, 0)
 
+    # The published chart carried no content guard: existence and a non-zero
+    # size pass for a blank canvas, a panel that lost its series, or a figure
+    # whose layout collapsed. The checks below are deliberately structural
+    # rather than pixel-exact. FreeType rasterises glyphs differently between
+    # versions, so a committed PNG and a correct regeneration of it can differ
+    # across thousands of pixels with identical content; a pixel comparison
+    # would fail on an unrelated system library and teach the reader to ignore
+    # it. These assertions hold across rasterisers and still fail on a figure
+    # that is blank, mis-sized, or missing its plotted data.
+    FIGURE_SIZE = (13 * 150, int(5.2 * 150))  # figsize x dpi, before tight bbox
+    FIGURE_NAVY = (31, 58, 95)  # analysis.py NAVY "#1f3a5f"
+
+    def _figure_profile(self, path):
+        from PIL import Image
+
+        with Image.open(path) as handle:
+            self.assertEqual(handle.format, "PNG", path)
+            image = handle.convert("RGB")
+            width, height = image.size
+            colours = image.getcolors(maxcolors=1 << 24) or []
+        navy = sum(count for count, rgb in colours if rgb == self.FIGURE_NAVY)
+        ink = sum(count for count, rgb in colours if rgb != (255, 255, 255))
+        return {
+            "size": (width, height),
+            "pixels": width * height,
+            "distinct_colours": len(colours),
+            "navy": navy,
+            "ink": ink,
+        }
+
+    def test_figure_contains_the_plotted_data(self):
+        profile = self._figure_profile(self.worktree / "figures" / "ai_exposure_wage.png")
+        width, height = profile["size"]
+        # bbox_inches="tight" crops whitespace, so allow a margin either way
+        # while still catching a collapsed or wrongly scaled layout.
+        self.assertAlmostEqual(width, self.FIGURE_SIZE[0], delta=200)
+        self.assertAlmostEqual(height, self.FIGURE_SIZE[1], delta=200)
+        # A blank canvas has one colour; an anti-aliased chart has thousands.
+        self.assertGreater(profile["distinct_colours"], 500)
+        # The series colour must actually appear: markers, titles and legend.
+        self.assertGreater(profile["navy"], 1000)
+        # Ink between these bounds rules out a blank page and a solid block.
+        coverage = profile["ink"] / profile["pixels"]
+        self.assertGreater(coverage, 0.01)
+        self.assertLess(coverage, 0.60)
+
+    def test_committed_figure_matches_what_the_code_produces(self):
+        # Guards the artifact in the repository, not only the one this test
+        # just generated: the published PNG must still be the kind of figure
+        # analysis.py emits. Compared on structure for the reason above.
+        fresh = self._figure_profile(self.worktree / "figures" / "ai_exposure_wage.png")
+        committed = self._figure_profile(ROOT / "figures" / "ai_exposure_wage.png")
+        self.assertEqual(committed["size"], fresh["size"])
+        self.assertGreater(committed["navy"], 1000)
+        for key in ("distinct_colours", "ink"):
+            self.assertAlmostEqual(
+                committed[key] / fresh[key], 1.0, delta=0.25,
+                msg=f"committed figure {key}={committed[key]} vs regenerated {fresh[key]}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
