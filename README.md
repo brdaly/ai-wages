@@ -82,7 +82,14 @@ The input data are released by Anthropic under CC-BY; code here is MIT licensed.
 
 ## Cite
 
-See [CITATION.cff](CITATION.cff). The working correction is identified as `1.1.0-dev`;
-its release date should be set when a corrected release is published.
+The correction is unreleased. For now, cite the [corrected analysis at commit
+`6c41551`](https://github.com/brdaly/ai-wages/tree/6c41551d627e44ca6fb300a6e1167bbc978d679d)
+using [CITATION.cff](CITATION.cff).
+
+> **Please do not cite `V1`.** Its wage file ended partway through record 703.
+> The corrected file contains all 1,090 records, increasing the matched sample
+> from 454 to 672 occupations. [CHANGELOG.md](CHANGELOG.md) summarises the
+> changes to the analysis and interpretation. [CORRECTIONS.md](CORRECTIONS.md)
+> provides the full comparison.
 
 *Brendan Daly · original note June 2026; correction prepared November 11, 2026.*
